@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tier List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav id="tabs"></nav>
+    <div class="bar">
+      <input id="title" aria-label="Título da tier list" placeholder="Título da tier list">
+      <button id="add-tier">Novo nível</button>
+      <button id="duplicate">Duplicar</button>
+      <button id="reset">Recomeçar</button>
+      <button id="download">Baixar imagem</button>
+      <label>Cor do site <input type="color" id="theme" value="#f4f4f6"></label>
+    </div>
+  </header>
+
+  <main>
+    <div id="tiers"></div>
+    <h2>Não classificados</h2>
+    <div id="pool" class="items"></div>
+  </main>
+
+  <footer class="bar">
+    <label class="button">Adicionar imagens
+      <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    </label>
+    <input id="text" placeholder="Item só com texto">
+    <button id="add-text">Criar</button>
+    <span id="selected" hidden>
+      <input id="item-name" aria-label="Nome do item" placeholder="Nome do item">
+      <button id="remove">Remover item</button>
+    </span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
