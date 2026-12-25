@@ -56,6 +56,7 @@ function addItem(name, img = null) {
 }
 
 function addFiles(files) {
+  if ($('main').hidden) return; // ainda na tela inicial
   for (const file of files) {
     if (!TYPES.includes(file.type)) {
       alert(`${file.name}: use apenas JPG, PNG ou WebP.`);
@@ -406,4 +407,53 @@ window.onbeforeunload = (event) => {
 
 window.onresize = () => document.querySelectorAll('.name').forEach(fitName);
 
-render();
+// Sai da tela inicial e mostra a tier list
+function start(data) {
+  lists = [data];
+  $('#home').hidden = true;
+  for (const part of ['header', 'main', 'footer']) $(part).hidden = false;
+  render();
+}
+
+$('#create').onclick = () => start(newList());
+
+// Monta uma tier list pronta a partir dos dados do listas.json
+function readyList({ titulo, pasta, itens }) {
+  const data = newList();
+  data.title = titulo;
+  data.pool = itens.map(({ nome, imagem }) => ({
+    id: nextId++,
+    name: nome,
+    img: imagem ? `prontas/${pasta}/${imagem}` : null,
+  }));
+  return data;
+}
+
+// Abre em uma aba nova, sem perder as outras
+function addTab(data) {
+  openTab(data);
+  $('#add-theme').open = false;
+}
+
+// Cria os botões das listas prontas, na tela inicial e no menu
+async function loadReady() {
+  try {
+    const response = await fetch('prontas/listas.json');
+    if (!response.ok) throw new Error(response.status);
+
+    for (const ready of await response.json()) {
+      const home = element('button', { textContent: ready.titulo });
+      home.onclick = () => start(readyList(ready));
+      $('#ready').append(home);
+
+      const menu = element('button', { textContent: ready.titulo });
+      menu.onclick = () => addTab(readyList(ready));
+      $('#add-theme div').append(menu);
+    }
+  } catch {
+    $('#ready').textContent = 'Não foi possível carregar as listas prontas.';
+  }
+}
+
+$('#add-blank').onclick = () => addTab(newList());
+loadReady();

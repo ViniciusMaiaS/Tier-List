@@ -1,0 +1,35 @@
+[
+  {
+    "titulo": "Iniciais de Pokémon",
+    "pasta": "pokemon",
+    "itens": [
+      { "nome": "Bulbasaur", "imagem": "bulbasaur.webp" },
+      { "nome": "Charmander", "imagem": "charmander.webp" },
+      { "nome": "Squirtle", "imagem": "squirtle.webp" },
+      { "nome": "Chikorita", "imagem": "chikorita.webp" },
+      { "nome": "Cyndaquil", "imagem": "cyndaquil.webp" },
+      { "nome": "Totodile", "imagem": "totodile.webp" },
+      { "nome": "Treecko", "imagem": "treecko.webp" },
+      { "nome": "Torchic", "imagem": "torchic.webp" },
+      { "nome": "Mudkip", "imagem": "mudkip.webp" },
+      { "nome": "Turtwig", "imagem": "turtwig.webp" },
+      { "nome": "Chimchar", "imagem": "chimchar.webp" },
+      { "nome": "Piplup", "imagem": "piplup.webp" },
+      { "nome": "Snivy", "imagem": "snivy.webp" },
+      { "nome": "Tepig", "imagem": "tepig.webp" },
+      { "nome": "Oshawott", "imagem": "oshawott.webp" },
+      { "nome": "Chespin", "imagem": "chespin.webp" },
+      { "nome": "Fennekin", "imagem": "fennekin.webp" },
+      { "nome": "Froakie", "imagem": "froakie.webp" },
+      { "nome": "Rowlet", "imagem": "rowlet.webp" },
+      { "nome": "Litten", "imagem": "litten.webp" },
+      { "nome": "Popplio", "imagem": "popplio.webp" },
+      { "nome": "Grookey", "imagem": "grookey.webp" },
+      { "nome": "Scorbunny", "imagem": "scorbunny.webp" },
+      { "nome": "Sobble", "imagem": "sobble.webp" },
+      { "nome": "Sprigatito", "imagem": "sprigatito.webp" },
+      { "nome": "Fuecoco", "imagem": "fuecoco.webp" },
+      { "nome": "Quaxly", "imagem": "quaxly.webp" }
+    ]
+  }
+]

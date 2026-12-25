@@ -7,7 +7,13 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <section id="home">
+    <button id="create">Criar uma tier list</button>
+    <h2>Tier lists prontas</h2>
+    <div id="ready"></div>
+  </section>
+
+  <header hidden>
     <nav id="tabs"></nav>
     <div class="bar">
       <input id="title" aria-label="Título da tier list" placeholder="Título da tier list">
@@ -15,8 +21,14 @@
       <button id="duplicate">Duplicar</button>
       <button id="reset">Recomeçar</button>
       <button id="download">Baixar imagem</button>
-      <details id="theme">
-        <summary class="button">Tema do site</summary>
+      <details id="add-theme" class="menu">
+        <summary class="button">Adicionar tema</summary>
+        <div>
+          <button id="add-blank">Criar uma tier list</button>
+        </div>
+      </details>
+      <details id="theme" class="menu">
+        <summary class="button">Tema da tier</summary>
         <div>
           <button data-theme="claro">Claro</button>
           <button data-theme="escuro">Escuro</button>
@@ -27,7 +39,7 @@
     </div>
   </header>
 
-  <main>
+  <main hidden>
     <div id="tiers"></div>
     <h2>Não classificados</h2>
     <div id="pool" class="items"></div>
@@ -35,7 +47,7 @@
       Para copiar um item, clique nele, aperte Ctrl+C e depois Ctrl+V.</p>
   </main>
 
-  <footer class="bar">
+  <footer class="bar" hidden>
     <label class="button">Adicionar imagens
       <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden>
     </label>
