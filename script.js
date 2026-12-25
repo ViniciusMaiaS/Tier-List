@@ -115,17 +115,28 @@ function setupZone(node, zone) {
 function tierElement(tier, index) {
   const tiers = list().tiers;
 
-  const name = element('input', { className: 'name', value: tier.name, ariaLabel: 'Nome do nível' });
-  name.oninput = () => { tier.name = name.value; dirty = true; };
+  const name = element('div', {
+    className: 'name',
+    contentEditable: 'true',
+    textContent: tier.name,
+    ariaLabel: 'Nome do nível',
+  });
+  name.oninput = () => {
+    tier.name = name.textContent;
+    dirty = true;
+    fitName(name);
+  };
+  name.onkeydown = (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    name.blur();
+  };
 
   const color = element('input', { type: 'color', value: tier.color, title: 'Cor do nível' });
   color.onchange = () => { tier.color = color.value; change(); };
 
-  const up = element('button', { textContent: '↑', title: 'Subir nível', disabled: index === 0 });
-  up.onclick = () => {
-    [tiers[index - 1], tiers[index]] = [tier, tiers[index - 1]];
-    change();
-  };
+  const handle = element('button', { className: 'handle', textContent: '⠿', title: 'Segure e arraste o nível' });
+  handle.onpointerdown = (event) => dragTier(event, index);
 
   const remove = element('button', { textContent: '✕', title: 'Apagar nível' });
   remove.onclick = () => {
@@ -134,13 +145,49 @@ function tierElement(tier, index) {
     change();
   };
 
-  const label = element('div', { className: 'label' }, name, element('div', {}, color, up, remove));
+  const label = element('div', { className: 'label' }, name);
   label.style.background = tier.color;
   label.style.color = textColor(tier.color);
 
   const items = element('div', { className: 'items' });
   setupZone(items, tier.items);
-  return element('div', { className: 'tier' }, label, items);
+  const controls = element('div', { className: 'controls' }, color, remove, handle);
+  return element('div', { className: 'tier' }, label, items, controls);
+}
+
+// Diminui a letra até a maior palavra caber, antes de quebrá-la
+function fitName(node) {
+  let size = 19;
+  node.style.fontSize = `${size}px`;
+  node.style.overflowWrap = 'normal';
+  while (size > 10 && node.scrollWidth > node.clientWidth) {
+    node.style.fontSize = `${--size}px`;
+  }
+  node.style.overflowWrap = '';
+}
+
+// Segura o puxador e solta o nível na nova posição (mouse e toque)
+function dragTier(event, from) {
+  const handle = event.currentTarget;
+  const rows = [...$('#tiers').children];
+  let to = from;
+
+  handle.setPointerCapture(event.pointerId);
+  rows[from].classList.add('dragging');
+
+  handle.onpointermove = (moveEvent) => {
+    const found = rows.findIndex((row) => moveEvent.clientY < row.getBoundingClientRect().bottom);
+    to = found < 0 ? rows.length - 1 : found;
+    rows.forEach((row, i) => row.classList.toggle('over', i === to && i !== from));
+  };
+
+  handle.onpointerup = () => {
+    const tiers = list().tiers;
+    tiers.splice(to, 0, ...tiers.splice(from, 1));
+    if (to !== from) dirty = true;
+    render();
+  };
+  handle.onpointercancel = render;
 }
 
 function renderTabs() {
@@ -180,6 +227,7 @@ function render() {
   $('#title').value = list().title;
   $('#tiers').replaceChildren(...list().tiers.map(tierElement));
   setupZone($('#pool'), list().pool);
+  document.querySelectorAll('.name').forEach(fitName);
 
   const item = findItem(selectedId);
   $('#selected').hidden = !item;
@@ -194,55 +242,71 @@ function textColor(hex) {
 
 async function download() {
   const { title, tiers } = list();
-  const size = 100, side = 140, top = 70, columns = 8;
+  const size = 100, side = 140, line = 4, pad = 16, gap = 6, top = 80, columns = 8;
+  const width = side + line + columns * size;
   const height = (tier) => Math.max(1, Math.ceil(tier.items.length / columns)) * size;
 
+  // Lê as cores do tema escolhido
+  const styles = getComputedStyle(document.documentElement);
+  const theme = (name) => styles.getPropertyValue(name).trim();
+
   const canvas = element('canvas', {
-    width: side + columns * size,
-    height: top + tiers.reduce((sum, tier) => sum + height(tier), 0),
+    width: width + pad * 2,
+    height: top + tiers.reduce((sum, tier) => sum + height(tier) + gap, 0) + pad,
   });
   const ctx = canvas.getContext('2d');
-  const write = (text, x, y, width, color, font = 18) => {
+  const write = (text, x, y, maxWidth, color, font = 18) => {
     ctx.fillStyle = color;
     ctx.font = `bold ${font}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(text, x, y, width);
+    ctx.fillText(text, x, y, maxWidth);
   };
   const box = (color, x, y, w, h) => {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
   };
+  const border = (x, y, w, h, thickness = 1) => {
+    ctx.strokeStyle = theme('--border');
+    ctx.lineWidth = thickness;
+    ctx.strokeRect(x, y, w, h);
+  };
 
-  box('#ffffff', 0, 0, canvas.width, canvas.height);
-  write(title, canvas.width / 2, top / 2, canvas.width - 20, '#000000', 32);
+  box(theme('--bg'), 0, 0, canvas.width, canvas.height);
+  write(title, canvas.width / 2, top / 2, width, theme('--text'), 32);
 
   let y = top;
   for (const tier of tiers) {
-    box(tier.color, 0, y, side, height(tier));
-    write(tier.name, side / 2, y + height(tier) / 2, side - 10, textColor(tier.color), 28);
+    box(theme('--tier-bg'), pad, y, width, height(tier));
+    box(tier.color, pad, y, side, height(tier));
+    box(theme('--border'), pad + side, y, line, height(tier));
+    ctx.font = 'bold 28px system-ui, sans-serif';
+    const font = Math.min(28, (28 * (side - 10)) / ctx.measureText(tier.name).width);
+    write(tier.name, pad + side / 2, y + height(tier) / 2, side - 10, textColor(tier.color), font);
 
     for (const [i, item] of tier.items.entries()) {
-      const x = side + (i % columns) * size;
+      const x = pad + side + line + (i % columns) * size;
       const itemY = y + Math.floor(i / columns) * size;
 
       if (!item.img) {
-        write(item.name, x + size / 2, itemY + size / 2, size - 8, '#000000');
-        continue;
+        box(theme('--item'), x, itemY, size, size);
+        write(item.name, x + size / 2, itemY + size / 2, size - 8, theme('--text'));
+      } else {
+        const image = new Image();
+        image.src = item.img;
+        await image.decode();
+        // Recorta o centro da imagem em formato quadrado
+        const crop = Math.min(image.width, image.height);
+        ctx.drawImage(image, (image.width - crop) / 2, (image.height - crop) / 2, crop, crop, x, itemY, size, size);
+        if (item.name) {
+          box('#000000aa', x, itemY + size - 20, size, 20);
+          write(item.name, x + size / 2, itemY + size - 10, size - 4, '#ffffff', 13);
+        }
       }
-      const image = new Image();
-      image.src = item.img;
-      await image.decode();
-      // Recorta o centro da imagem em formato quadrado
-      const crop = Math.min(image.width, image.height);
-      ctx.drawImage(image, (image.width - crop) / 2, (image.height - crop) / 2, crop, crop, x, itemY, size, size);
-      if (item.name) {
-        box('#000000aa', x, itemY + size - 20, size, 20);
-        write(item.name, x + size / 2, itemY + size - 10, size - 4, '#ffffff', 13);
-      }
+      border(x, itemY, size, size);
     }
-    box('#888888', 0, y, canvas.width, 1);
-    y += height(tier);
+    border(pad, y, width, height(tier), 2);
+    y += height(tier) + gap;
   }
 
   element('a', { href: canvas.toDataURL('image/png'), download: `${title || 'tier-list'}.png` }).click();
@@ -274,10 +338,11 @@ $('#reset').onclick = () => {
 
 $('#download').onclick = download;
 
-$('#theme').oninput = (event) => {
-  const color = event.target.value;
-  document.documentElement.style.setProperty('--bg', color);
-  document.documentElement.style.setProperty('--fg', textColor(color));
+$('#theme').onclick = (event) => {
+  const { theme } = event.target.dataset;
+  if (!theme) return;
+  document.documentElement.dataset.theme = theme;
+  $('#theme').open = false;
 };
 
 $('#files').onchange = (event) => {
@@ -309,8 +374,26 @@ $('#remove').onclick = () => {
   change();
 };
 
-// Colar e arrastar imagens do computador
-document.onpaste = (event) => addFiles(event.clipboardData.files);
+// Copiar o item selecionado com Ctrl+C
+const COPY_TYPE = 'text/tier-item';
+const typing = (target) => target.isContentEditable || target.tagName === 'INPUT';
+
+document.oncopy = (event) => {
+  const item = findItem(selectedId);
+  if (!item || typing(event.target)) return;
+  event.clipboardData.setData(COPY_TYPE, JSON.stringify({ name: item.name, img: item.img }));
+  event.preventDefault();
+};
+
+// Colar com Ctrl+V (item copiado ou imagem) e arrastar imagens do computador
+document.onpaste = (event) => {
+  const copied = event.clipboardData.getData(COPY_TYPE);
+  if (copied && !typing(event.target)) {
+    const { name, img } = JSON.parse(copied);
+    return addItem(name, img);
+  }
+  addFiles(event.clipboardData.files);
+};
 document.ondragover = (event) => event.preventDefault();
 document.ondrop = (event) => {
   event.preventDefault();
@@ -320,5 +403,7 @@ document.ondrop = (event) => {
 window.onbeforeunload = (event) => {
   if (dirty) event.preventDefault();
 };
+
+window.onresize = () => document.querySelectorAll('.name').forEach(fitName);
 
 render();

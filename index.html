@@ -15,7 +15,15 @@
       <button id="duplicate">Duplicar</button>
       <button id="reset">Recomeçar</button>
       <button id="download">Baixar imagem</button>
-      <label>Cor do site <input type="color" id="theme" value="#f4f4f6"></label>
+      <details id="theme">
+        <summary class="button">Tema do site</summary>
+        <div>
+          <button data-theme="claro">Claro</button>
+          <button data-theme="escuro">Escuro</button>
+          <button data-theme="cha">Chá revelação</button>
+          <button data-theme="joker">Joker</button>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -23,6 +31,8 @@
     <div id="tiers"></div>
     <h2>Não classificados</h2>
     <div id="pool" class="items"></div>
+    <p class="hint">Arraste imagens do seu computador para esta página ou cole com Ctrl+V.
+      Para copiar um item, clique nele, aperte Ctrl+C e depois Ctrl+V.</p>
   </main>
 
   <footer class="bar">
