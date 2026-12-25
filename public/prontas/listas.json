@@ -31,5 +31,31 @@
       { "nome": "Fuecoco", "imagem": "fuecoco.webp" },
       { "nome": "Quaxly", "imagem": "quaxly.webp" }
     ]
+  },
+  {
+    "titulo": "Frutas",
+    "pasta": "frutas",
+    "itens": [
+      { "nome": "Abacate", "imagem": "abacate.svg" },
+      { "nome": "Abacaxi", "imagem": "abacaxi.svg" },
+      { "nome": "Açaí", "imagem": "acai.svg" },
+      { "nome": "Acerola", "imagem": "acerola.svg" },
+      { "nome": "Banana", "imagem": "banana.svg" },
+      { "nome": "Caju", "imagem": "caju.svg" },
+      { "nome": "Goiaba", "imagem": "goiaba.svg" },
+      { "nome": "Kiwi", "imagem": "kiwi.svg" },
+      { "nome": "Laranja", "imagem": "laranja.svg" },
+      { "nome": "Maçã", "imagem": "maca.svg" },
+      { "nome": "Mamão", "imagem": "mamao.svg" },
+      { "nome": "Manga", "imagem": "manga.svg" },
+      { "nome": "Maracujá", "imagem": "maracuja.svg" },
+      { "nome": "Melancia", "imagem": "melancia.svg" },
+      { "nome": "Melão", "imagem": "melao.svg" },
+      { "nome": "Morango", "imagem": "morango.svg" },
+      { "nome": "Pera", "imagem": "pera.svg" },
+      { "nome": "Pêssego", "imagem": "pessego.svg" },
+      { "nome": "Tangerina", "imagem": "tangerina.svg" },
+      { "nome": "Uva", "imagem": "uva.svg" }
+    ]
   }
 ]

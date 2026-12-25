@@ -93,7 +93,11 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
 }
+/* só os campos de texto podem ser selecionados */
+input, .name { -webkit-user-select: text; user-select: text; }
 
 header, footer { padding: 8px 12px; background: var(--surface); }
 header { border-bottom: 2px solid var(--border); }
@@ -114,11 +118,12 @@ h2 { font-size: 1.2rem; }
 }
 #home h2 { margin: 24px 0 0; }
 #ready { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#ready button { padding: 10px 18px; font-size: 1.2rem; }
 #create { padding: 24px 40px; font-size: 1.6rem; font-weight: bold; text-transform: uppercase; }
 
 /* ===== Botões e campos ===== */
 .bar, nav, #selected { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-nav { margin-bottom: 8px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 
 button, .button, input {
   font: inherit;
@@ -159,6 +164,20 @@ button:focus-visible, summary:focus-visible, .item:focus-visible { outline: 3px 
   border-radius: 6px;
 }
 
+/* Botões em destaque: nova tier list (começo) e cores (fim) */
+#theme { margin-left: auto; }
+#theme summary, #add-theme summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  border-width: 2px;
+  font-weight: bold;
+}
+#theme summary:hover, #add-theme summary:hover { background: var(--hover-bg); color: var(--hover-text); }
+#theme div { left: auto; right: 0; }
+
 /* ===== Tiers ===== */
 .tier {
   display: flex;
@@ -191,6 +210,13 @@ button:focus-visible, summary:focus-visible, .item:focus-visible { outline: 3px 
 
 .hint { margin-block: 8px 0; line-height: 1.5; }
 
+/* ===== Tela cheia ===== */
+.pool-head { display: flex; align-items: center; justify-content: space-between; }
+#fullscreen { display: flex; padding: 6px; }
+#fullscreen .exit, .full #fullscreen .enter { display: none; }
+.full #fullscreen .exit { display: block; }
+.full header, .full footer, .full .controls, .full .hint { display: none; }
+
 /* ===== Itens ===== */
 .items {
   flex: 1;
@@ -216,7 +242,6 @@ button:focus-visible, summary:focus-visible, .item:focus-visible { outline: 3px 
   text-align: center;
   overflow-wrap: anywhere;
   cursor: grab;
-  user-select: none;
 }
 .item img { width: 100%; height: 100%; object-fit: cover; }
 .item span.caption {

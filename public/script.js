@@ -77,6 +77,7 @@ function itemElement(item, zone) {
     className: item.id === selectedId ? 'item selected' : 'item',
     draggable: true,
     tabIndex: 0,
+    title: item.name, // nome mostrado ao passar o mouse
   });
 
   if (item.img) {
@@ -93,7 +94,10 @@ function itemElement(item, zone) {
     render();
   };
   node.onkeydown = (event) => event.key === 'Enter' && node.click();
-  node.ondragstart = (event) => event.dataTransfer.setData('text/id', item.id);
+  node.ondragstart = (event) => {
+    getSelection().removeAllRanges(); // evita arrastar junto uma seleção antiga
+    event.dataTransfer.setData('text/id', item.id);
+  };
   node.ondrop = (event) => {
     const id = Number(event.dataTransfer.getData('text/id'));
     if (!id) return;
@@ -374,6 +378,24 @@ $('#remove').onclick = () => {
   selectedId = null;
   change();
 };
+
+// Tela cheia: esconde os menus e usa o modo do navegador, quando existir
+function setFullscreen(on) {
+  document.body.classList.toggle('full', on);
+  const button = $('#fullscreen');
+  button.title = button.ariaLabel = on ? 'Sair da tela cheia' : 'Entrar em tela cheia';
+  document.querySelectorAll('.name').forEach(fitName);
+}
+
+$('#fullscreen').onclick = () => {
+  const on = !document.body.classList.contains('full');
+  setFullscreen(on);
+  if (on) document.documentElement.requestFullscreen?.().catch(() => {});
+  else if (document.fullscreenElement) document.exitFullscreen();
+};
+
+// Saída pela tecla Esc
+document.onfullscreenchange = () => !document.fullscreenElement && setFullscreen(false);
 
 // Copiar o item selecionado com Ctrl+C
 const COPY_TYPE = 'text/tier-item';

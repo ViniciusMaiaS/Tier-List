@@ -9,26 +9,28 @@
 <body>
   <section id="home">
     <button id="create">Criar uma tier list</button>
-    <h2>Tier lists prontas</h2>
+    <h2>Tier lists pré-prontas</h2>
     <div id="ready"></div>
   </section>
 
   <header hidden>
-    <nav id="tabs"></nav>
+    <div class="top">
+      <details id="add-theme" class="menu">
+        <summary class="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 8v8M8 12h8"/></svg> Nova tier list</summary>
+        <div>
+          <button id="add-blank">Criar uma tier list</button>
+        </div>
+      </details>
+      <nav id="tabs"></nav>
+    </div>
     <div class="bar">
       <input id="title" aria-label="Título da tier list" placeholder="Título da tier list">
       <button id="add-tier">Novo nível</button>
       <button id="duplicate">Duplicar</button>
       <button id="reset">Recomeçar</button>
       <button id="download">Baixar imagem</button>
-      <details id="add-theme" class="menu">
-        <summary class="button">Adicionar tema</summary>
-        <div>
-          <button id="add-blank">Criar uma tier list</button>
-        </div>
-      </details>
       <details id="theme" class="menu">
-        <summary class="button">Tema da tier</summary>
+        <summary class="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.500-2s0-2 1.500-2h2a4 4 0 0 0 4-4c0-5.500-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.500" cy="7.500" r="1"/><circle cx="15.500" cy="8" r="1"/></svg> Cores do site</summary>
         <div>
           <button data-theme="claro">Claro</button>
           <button data-theme="escuro">Escuro</button>
@@ -41,7 +43,13 @@
 
   <main hidden>
     <div id="tiers"></div>
-    <h2>Não classificados</h2>
+    <div class="pool-head">
+      <h2>Não classificados</h2>
+      <button id="fullscreen" title="Entrar em tela cheia" aria-label="Entrar em tela cheia">
+        <svg class="enter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+        <svg class="exit" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+      </button>
+    </div>
     <div id="pool" class="items"></div>
     <p class="hint">Arraste imagens do seu computador para esta página ou cole com Ctrl+V.
       Para copiar um item, clique nele, aperte Ctrl+C e depois Ctrl+V.</p>
