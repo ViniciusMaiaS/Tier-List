@@ -4,8 +4,14 @@ const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 let nextId = 1;
 let selectedId = null;
 let dirty = false;
+let lang = 'pt';
 
-const newTier = (name, color) => ({ id: nextId++, name, color, items: [] });
+const t = (key) => TEXT[lang][key];
+// Nome e título no idioma atual (o que o usuário escreve não é traduzido)
+const nameOf = (thing) => (lang === 'en' && thing.en) || thing.name;
+const titleOf = (data) => (lang === 'en' && data.titleEn) || data.title;
+
+const newTier = (name, color, en) => ({ id: nextId++, name, en, color, items: [] });
 const newList = () => ({
   title: '',
   pool: [],
@@ -50,8 +56,8 @@ function move(id, target, beforeId) {
   change();
 }
 
-function addItem(name, img = null) {
-  list().pool.push({ id: nextId++, name, img });
+function addItem(name, img = null, en) {
+  list().pool.push({ id: nextId++, name, en, img });
   change();
 }
 
@@ -59,7 +65,7 @@ function addFiles(files) {
   if ($('main').hidden) return; // ainda na tela inicial
   for (const file of files) {
     if (!TYPES.includes(file.type)) {
-      alert(`${file.name}: use apenas JPG, PNG ou WebP.`);
+      alert(`${file.name}: ${t('badType')}`);
       continue;
     }
     const target = list();
@@ -77,14 +83,18 @@ function itemElement(item, zone) {
     className: item.id === selectedId ? 'item selected' : 'item',
     draggable: true,
     tabIndex: 0,
-    title: item.name, // nome mostrado ao passar o mouse
+    title: nameOf(item), // nome mostrado ao passar o mouse
   });
 
+  const name = nameOf(item);
   if (item.img) {
-    node.append(element('img', { src: item.img, alt: item.name, draggable: false }));
-    if (item.name) node.append(element('span', { className: 'caption', textContent: item.name }));
+    const image = element('img', { src: item.img, alt: name, draggable: false });
+    const caption = element('span', { className: 'caption', textContent: name, hidden: !name });
+    // Sem a foto, mostra só o nome
+    image.onerror = () => node.replaceChildren(name);
+    node.append(image, caption);
   } else {
-    node.textContent = item.name;
+    node.textContent = name;
   }
 
   node.onclick = (event) => {
@@ -123,11 +133,12 @@ function tierElement(tier, index) {
   const name = element('div', {
     className: 'name',
     contentEditable: 'true',
-    textContent: tier.name,
-    ariaLabel: 'Nome do nível',
+    textContent: nameOf(tier),
+    ariaLabel: t('tierName'),
   });
   name.oninput = () => {
     tier.name = name.textContent;
+    delete tier.en;
     dirty = true;
     fitName(name);
   };
@@ -137,13 +148,13 @@ function tierElement(tier, index) {
     name.blur();
   };
 
-  const color = element('input', { type: 'color', value: tier.color, title: 'Cor do nível' });
+  const color = element('input', { type: 'color', value: tier.color, title: t('tierColor') });
   color.onchange = () => { tier.color = color.value; change(); };
 
-  const handle = element('button', { className: 'handle', textContent: '⠿', title: 'Segure e arraste o nível' });
+  const handle = element('button', { className: 'handle', textContent: '⠿', title: t('moveTier') });
   handle.onpointerdown = (event) => dragTier(event, index);
 
-  const remove = element('button', { textContent: '✕', title: 'Apagar nível' });
+  const remove = element('button', { textContent: '✕', title: t('removeTier') });
   remove.onclick = () => {
     list().pool.push(...tier.items);
     tiers.splice(index, 1);
@@ -199,18 +210,18 @@ function renderTabs() {
   const tabs = lists.map((data, index) => {
     const tab = element('button', {
       className: index === current ? 'tab active' : 'tab',
-      textContent: data.title || `Tier list ${index + 1}`,
+      textContent: titleOf(data) || `Tier list ${index + 1}`,
     });
     tab.onclick = () => { current = index; selectedId = null; render(); };
     return tab;
   });
 
-  const add = element('button', { textContent: '+', title: 'Nova aba' });
+  const add = element('button', { textContent: '+', title: t('newTab') });
   add.onclick = () => openTab(newList());
 
-  const close = element('button', { textContent: 'Fechar aba', hidden: lists.length === 1 });
+  const close = element('button', { textContent: t('closeTab'), hidden: lists.length === 1 });
   close.onclick = () => {
-    if (!confirm('Fechar esta aba? O conteúdo será perdido.')) return;
+    if (!confirm(t('confirmClose'))) return;
     lists.splice(current, 1);
     current = Math.max(0, current - 1);
     selectedId = null;
@@ -229,14 +240,14 @@ function openTab(data) {
 
 function render() {
   renderTabs();
-  $('#title').value = list().title;
+  $('#title').value = titleOf(list());
   $('#tiers').replaceChildren(...list().tiers.map(tierElement));
   setupZone($('#pool'), list().pool);
   document.querySelectorAll('.name').forEach(fitName);
 
   const item = findItem(selectedId);
   $('#selected').hidden = !item;
-  $('#item-name').value = item ? item.name : '';
+  $('#item-name').value = item ? nameOf(item) : '';
 }
 
 // Texto preto ou branco, conforme o fundo
@@ -246,7 +257,8 @@ function textColor(hex) {
 }
 
 async function download() {
-  const { title, tiers } = list();
+  const { tiers } = list();
+  const title = titleOf(list());
   const size = 100, side = 140, line = 4, pad = 16, gap = 6, top = 80, columns = 8;
   const width = side + line + columns * size;
   const height = (tier) => Math.max(1, Math.ceil(tier.items.length / columns)) * size;
@@ -286,26 +298,31 @@ async function download() {
     box(tier.color, pad, y, side, height(tier));
     box(theme('--border'), pad + side, y, line, height(tier));
     ctx.font = 'bold 28px system-ui, sans-serif';
-    const font = Math.min(28, (28 * (side - 10)) / ctx.measureText(tier.name).width);
-    write(tier.name, pad + side / 2, y + height(tier) / 2, side - 10, textColor(tier.color), font);
+    const font = Math.min(28, (28 * (side - 10)) / ctx.measureText(nameOf(tier)).width);
+    write(nameOf(tier), pad + side / 2, y + height(tier) / 2, side - 10, textColor(tier.color), font);
 
     for (const [i, item] of tier.items.entries()) {
       const x = pad + side + line + (i % columns) * size;
       const itemY = y + Math.floor(i / columns) * size;
 
-      if (!item.img) {
-        box(theme('--item'), x, itemY, size, size);
-        write(item.name, x + size / 2, itemY + size / 2, size - 8, theme('--text'));
-      } else {
-        const image = new Image();
+      const name = nameOf(item);
+      const image = new Image();
+      let loaded = false;
+      if (item.img) {
         image.src = item.img;
-        await image.decode();
+        loaded = await image.decode().then(() => true, () => false);
+      }
+
+      if (!loaded) {
+        box(theme('--item'), x, itemY, size, size);
+        write(name, x + size / 2, itemY + size / 2, size - 8, theme('--text'));
+      } else {
         // Recorta o centro da imagem em formato quadrado
         const crop = Math.min(image.width, image.height);
         ctx.drawImage(image, (image.width - crop) / 2, (image.height - crop) / 2, crop, crop, x, itemY, size, size);
-        if (item.name) {
+        if (name) {
           box('#000000aa', x, itemY + size - 20, size, 20);
-          write(item.name, x + size / 2, itemY + size - 10, size - 4, '#ffffff', 13);
+          write(name, x + size / 2, itemY + size - 10, size - 4, '#ffffff', 13);
         }
       }
       border(x, itemY, size, size);
@@ -319,12 +336,13 @@ async function download() {
 
 $('#title').oninput = (event) => {
   list().title = event.target.value;
+  delete list().titleEn;
   dirty = true;
   renderTabs();
 };
 
 $('#add-tier').onclick = () => {
-  list().tiers.push(newTier('Novo', '#cccccc'));
+  list().tiers.push(newTier('Novo', '#cccccc', 'New'));
   change();
 };
 
@@ -335,7 +353,7 @@ $('#duplicate').onclick = () => {
 };
 
 $('#reset').onclick = () => {
-  if (!confirm('Recomeçar esta tier list? Tudo nela será apagado.')) return;
+  if (!confirm(t('confirmReset'))) return;
   lists[current] = newList();
   selectedId = null;
   change();
@@ -367,6 +385,7 @@ $('#item-name').onchange = (event) => {
   const item = findItem(selectedId);
   if (!item) return;
   item.name = event.target.value;
+  delete item.en;
   change();
 };
 
@@ -383,7 +402,7 @@ $('#remove').onclick = () => {
 function setFullscreen(on) {
   document.body.classList.toggle('full', on);
   const button = $('#fullscreen');
-  button.title = button.ariaLabel = on ? 'Sair da tela cheia' : 'Entrar em tela cheia';
+  button.title = button.ariaLabel = t(on ? 'exitFull' : 'enterFull');
   document.querySelectorAll('.name').forEach(fitName);
 }
 
@@ -404,7 +423,7 @@ const typing = (target) => target.isContentEditable || target.tagName === 'INPUT
 document.oncopy = (event) => {
   const item = findItem(selectedId);
   if (!item || typing(event.target)) return;
-  event.clipboardData.setData(COPY_TYPE, JSON.stringify({ name: item.name, img: item.img }));
+  event.clipboardData.setData(COPY_TYPE, JSON.stringify({ name: item.name, en: item.en, img: item.img }));
   event.preventDefault();
 };
 
@@ -412,8 +431,8 @@ document.oncopy = (event) => {
 document.onpaste = (event) => {
   const copied = event.clipboardData.getData(COPY_TYPE);
   if (copied && !typing(event.target)) {
-    const { name, img } = JSON.parse(copied);
-    return addItem(name, img);
+    const { name, img, en } = JSON.parse(copied);
+    return addItem(name, img, en);
   }
   addFiles(event.clipboardData.files);
 };
@@ -432,6 +451,7 @@ window.onresize = () => document.querySelectorAll('.name').forEach(fitName);
 // Sai da tela inicial e mostra a tier list
 function start(data) {
   lists = [data];
+  $('#theme').before($('#language')); // o botão de idioma passa para o topo
   $('#home').hidden = true;
   for (const part of ['header', 'main', 'footer']) $(part).hidden = false;
   render();
@@ -440,12 +460,14 @@ function start(data) {
 $('#create').onclick = () => start(newList());
 
 // Monta uma tier list pronta a partir dos dados do listas.json
-function readyList({ titulo, pasta, itens }) {
+function readyList({ titulo, titulo_en, pasta, itens }) {
   const data = newList();
   data.title = titulo;
-  data.pool = itens.map(({ nome, imagem }) => ({
+  data.titleEn = titulo_en;
+  data.pool = itens.map(({ nome, nome_en, imagem }) => ({
     id: nextId++,
     name: nome,
+    en: nome_en,
     img: imagem ? `prontas/${pasta}/${imagem}` : null,
   }));
   return data;
@@ -457,25 +479,56 @@ function addTab(data) {
   $('#add-theme').open = false;
 }
 
+// Listas do listas.json (null se não foi possível carregar)
+let readyData = [];
+
 // Cria os botões das listas prontas, na tela inicial e no menu
+function renderReady() {
+  document.querySelectorAll('.ready').forEach((button) => button.remove());
+  $('#ready').textContent = readyData ? '' : t('loadError');
+
+  for (const ready of readyData || []) {
+    const textContent = (lang === 'en' && ready.titulo_en) || ready.titulo;
+    const home = element('button', { className: 'ready', textContent });
+    home.onclick = () => start(readyList(ready));
+    $('#ready').append(home);
+
+    const menu = element('button', { className: 'ready', textContent });
+    menu.onclick = () => addTab(readyList(ready));
+    $('#add-theme div').append(menu);
+  }
+}
+
 async function loadReady() {
   try {
     const response = await fetch('prontas/listas.json');
     if (!response.ok) throw new Error(response.status);
-
-    for (const ready of await response.json()) {
-      const home = element('button', { textContent: ready.titulo });
-      home.onclick = () => start(readyList(ready));
-      $('#ready').append(home);
-
-      const menu = element('button', { textContent: ready.titulo });
-      menu.onclick = () => addTab(readyList(ready));
-      $('#add-theme div').append(menu);
-    }
+    readyData = await response.json();
   } catch {
-    $('#ready').textContent = 'Não foi possível carregar as listas prontas.';
+    readyData = null;
   }
+  renderReady();
 }
+
+// Troca o idioma do site inteiro
+function setLanguage(choice) {
+  lang = choice;
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  const each = (key, apply) => document.querySelectorAll(`[data-${key}]`).forEach(apply);
+  each('i18n', (node) => (node.textContent = t(node.dataset.i18n)));
+  each('i18n-placeholder', (node) => (node.placeholder = t(node.dataset.i18nPlaceholder)));
+  each('i18n-label', (node) => (node.ariaLabel = t(node.dataset.i18nLabel)));
+  renderReady();
+  render();
+  setFullscreen(document.body.classList.contains('full'));
+}
+
+$('#language').onclick = (event) => {
+  const button = event.target.closest('[data-lang]');
+  if (!button) return;
+  setLanguage(button.dataset.lang);
+  $('#language').open = false;
+};
 
 $('#add-blank').onclick = () => addTab(newList());
 loadReady();

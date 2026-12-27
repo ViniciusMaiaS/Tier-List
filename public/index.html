@@ -8,33 +8,40 @@
 </head>
 <body>
   <section id="home">
-    <button id="create">Criar uma tier list</button>
-    <h2>Tier lists pré-prontas</h2>
+      <details id="language" class="menu">
+        <summary class="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg> <span data-i18n="language">Idioma</span></summary>
+        <div>
+          <button data-lang="pt" lang="pt-BR"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true"><path fill="#009c3b" d="M0 0h30v20H0z"/><path fill="#ffdf00" d="M15 2l12 8-12 8-12-8z"/><circle cx="15" cy="10" r="4.5" fill="#002776"/></svg> Português</button>
+          <button data-lang="en" lang="en"><svg viewBox="0 0 60 30" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path stroke="#c8102e" stroke-width="2.5" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg> English</button>
+        </div>
+      </details>
+    <button id="create" data-i18n="create">Criar uma tier list</button>
+    <h2 data-i18n="readyHeading">Tier lists pré-prontas</h2>
     <div id="ready"></div>
   </section>
 
   <header hidden>
     <div class="top">
       <details id="add-theme" class="menu">
-        <summary class="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 8v8M8 12h8"/></svg> Nova tier list</summary>
+        <summary class="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 8v8M8 12h8"/></svg> <span data-i18n="newList">Nova tier list</span></summary>
         <div>
-          <button id="add-blank">Criar uma tier list</button>
+          <button id="add-blank" data-i18n="create">Criar uma tier list</button>
         </div>
       </details>
       <nav id="tabs"></nav>
     </div>
     <div class="bar">
-      <input id="title" aria-label="Título da tier list" placeholder="Título da tier list">
-      <button id="add-tier">Novo nível</button>
-      <button id="duplicate">Duplicar</button>
-      <button id="reset">Recomeçar</button>
-      <button id="download">Baixar imagem</button>
+      <input id="title" data-i18n-label="title" data-i18n-placeholder="title" aria-label="Título da tier list" placeholder="Título da tier list">
+      <button id="add-tier" data-i18n="addTier">Novo nível</button>
+      <button id="duplicate" data-i18n="duplicate">Duplicar</button>
+      <button id="reset" data-i18n="reset">Recomeçar</button>
+      <button id="download" data-i18n="download">Baixar imagem</button>
       <details id="theme" class="menu">
-        <summary class="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.500-2s0-2 1.500-2h2a4 4 0 0 0 4-4c0-5.500-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.500" cy="7.500" r="1"/><circle cx="15.500" cy="8" r="1"/></svg> Cores do site</summary>
+        <summary class="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.500-2s0-2 1.500-2h2a4 4 0 0 0 4-4c0-5.500-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.500" cy="7.500" r="1"/><circle cx="15.500" cy="8" r="1"/></svg> <span data-i18n="colors">Cores do site</span></summary>
         <div>
-          <button data-theme="claro">Claro</button>
-          <button data-theme="escuro">Escuro</button>
-          <button data-theme="cha">Chá revelação</button>
+          <button data-theme="claro" data-i18n="light">Claro</button>
+          <button data-theme="escuro" data-i18n="dark">Escuro</button>
+          <button data-theme="cha" data-i18n="reveal">Chá revelação</button>
           <button data-theme="joker">Joker</button>
         </div>
       </details>
@@ -44,29 +51,30 @@
   <main hidden>
     <div id="tiers"></div>
     <div class="pool-head">
-      <h2>Não classificados</h2>
+      <h2 data-i18n="pool">Não classificados</h2>
       <button id="fullscreen" title="Entrar em tela cheia" aria-label="Entrar em tela cheia">
         <svg class="enter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
         <svg class="exit" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
       </button>
     </div>
     <div id="pool" class="items"></div>
-    <p class="hint">Arraste imagens do seu computador para esta página ou cole com Ctrl+V.
+    <p class="hint" data-i18n="hint">Arraste imagens do seu computador para esta página ou cole com Ctrl+V.
       Para copiar um item, clique nele, aperte Ctrl+C e depois Ctrl+V.</p>
   </main>
 
   <footer class="bar" hidden>
-    <label class="button">Adicionar imagens
+    <label class="button"><span data-i18n="addImages">Adicionar imagens</span>
       <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden>
     </label>
-    <input id="text" placeholder="Item só com texto">
-    <button id="add-text">Criar</button>
+    <input id="text" data-i18n-placeholder="textItem" placeholder="Item só com texto">
+    <button id="add-text" data-i18n="add">Criar</button>
     <span id="selected" hidden>
-      <input id="item-name" aria-label="Nome do item" placeholder="Nome do item">
-      <button id="remove">Remover item</button>
+      <input id="item-name" data-i18n-label="itemName" data-i18n-placeholder="itemName" aria-label="Nome do item" placeholder="Nome do item">
+      <button id="remove" data-i18n="removeItem">Remover item</button>
     </span>
   </footer>
 
+  <script src="idiomas.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

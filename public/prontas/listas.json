@@ -1,6 +1,7 @@
 [
   {
     "titulo": "Iniciais de Pokémon",
+    "titulo_en": "Pokémon Starters",
     "pasta": "pokemon",
     "itens": [
       { "nome": "Bulbasaur", "imagem": "bulbasaur.webp" },
@@ -34,28 +35,29 @@
   },
   {
     "titulo": "Frutas",
+    "titulo_en": "Fruits",
     "pasta": "frutas",
     "itens": [
-      { "nome": "Abacate", "imagem": "abacate.svg" },
-      { "nome": "Abacaxi", "imagem": "abacaxi.svg" },
-      { "nome": "Açaí", "imagem": "acai.svg" },
-      { "nome": "Acerola", "imagem": "acerola.svg" },
-      { "nome": "Banana", "imagem": "banana.svg" },
-      { "nome": "Caju", "imagem": "caju.svg" },
-      { "nome": "Goiaba", "imagem": "goiaba.svg" },
-      { "nome": "Kiwi", "imagem": "kiwi.svg" },
-      { "nome": "Laranja", "imagem": "laranja.svg" },
-      { "nome": "Maçã", "imagem": "maca.svg" },
-      { "nome": "Mamão", "imagem": "mamao.svg" },
-      { "nome": "Manga", "imagem": "manga.svg" },
-      { "nome": "Maracujá", "imagem": "maracuja.svg" },
-      { "nome": "Melancia", "imagem": "melancia.svg" },
-      { "nome": "Melão", "imagem": "melao.svg" },
-      { "nome": "Morango", "imagem": "morango.svg" },
-      { "nome": "Pera", "imagem": "pera.svg" },
-      { "nome": "Pêssego", "imagem": "pessego.svg" },
-      { "nome": "Tangerina", "imagem": "tangerina.svg" },
-      { "nome": "Uva", "imagem": "uva.svg" }
+      { "nome": "Abacate", "nome_en": "Avocado", "imagem": "abacate.svg" },
+      { "nome": "Abacaxi", "nome_en": "Pineapple", "imagem": "abacaxi.svg" },
+      { "nome": "Açaí", "nome_en": "Açaí", "imagem": "acai.svg" },
+      { "nome": "Acerola", "nome_en": "Acerola", "imagem": "acerola.svg" },
+      { "nome": "Banana", "nome_en": "Banana", "imagem": "banana.svg" },
+      { "nome": "Caju", "nome_en": "Cashew", "imagem": "caju.svg" },
+      { "nome": "Goiaba", "nome_en": "Guava", "imagem": "goiaba.svg" },
+      { "nome": "Kiwi", "nome_en": "Kiwi", "imagem": "kiwi.svg" },
+      { "nome": "Laranja", "nome_en": "Orange", "imagem": "laranja.svg" },
+      { "nome": "Maçã", "nome_en": "Apple", "imagem": "maca.svg" },
+      { "nome": "Mamão", "nome_en": "Papaya", "imagem": "mamao.svg" },
+      { "nome": "Manga", "nome_en": "Mango", "imagem": "manga.svg" },
+      { "nome": "Maracujá", "nome_en": "Passion fruit", "imagem": "maracuja.svg" },
+      { "nome": "Melancia", "nome_en": "Watermelon", "imagem": "melancia.svg" },
+      { "nome": "Melão", "nome_en": "Melon", "imagem": "melao.svg" },
+      { "nome": "Morango", "nome_en": "Strawberry", "imagem": "morango.svg" },
+      { "nome": "Pera", "nome_en": "Pear", "imagem": "pera.svg" },
+      { "nome": "Pêssego", "nome_en": "Peach", "imagem": "pessego.svg" },
+      { "nome": "Tangerina", "nome_en": "Tangerine", "imagem": "tangerina.svg" },
+      { "nome": "Uva", "nome_en": "Grape", "imagem": "uva.svg" }
     ]
   }
 ]

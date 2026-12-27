@@ -10,6 +10,7 @@
    --button-text letras dos botões
    --hover-bg    fundo do botão com o mouse em cima
    --hover-text  letras do botão com o mouse em cima
+   --swatch-text letras da opção no menu de cores
    --accent      aba ativa e seleção
    --accent-text letras sobre o destaque
    --border      bordas
@@ -17,7 +18,8 @@
    ===================================================== */
 
 /* Claro */
-:root {
+:root,
+#theme [data-theme="claro"] {
   --bg: #fef1cf;
   --surface: #f9e4ac;
   --tier-bg: #fffaeb;
@@ -26,6 +28,7 @@
   --button-text: #000000;
   --hover-bg: #ffffff;
   --hover-text: #7a5200;
+  --swatch-text: #7a5200;
   --accent: #7a5200;
   --accent-text: #ffffff;
   --border: #b08a2e;
@@ -33,7 +36,8 @@
 }
 
 /* Escuro */
-:root[data-theme="escuro"] {
+:root[data-theme="escuro"],
+#theme [data-theme="escuro"] {
   --bg: #585858;
   --surface: #464646;
   --tier-bg: #3a3a3a;
@@ -42,6 +46,7 @@
   --button-text: #ffffff;
   --hover-bg: #ffffff;
   --hover-text: #262626;
+  --swatch-text: #ffffff;
   --accent: #fef1cf;
   --accent-text: #000000;
   --border: #9a9a9a;
@@ -49,7 +54,8 @@
 }
 
 /* Chá revelação: #fef1cf, #fc3b7f e #0032ab */
-:root[data-theme="cha"] {
+:root[data-theme="cha"],
+#theme [data-theme="cha"] {
   --bg: #fef1cf;
   --surface: #ffd3e2;
   --tier-bg: #e3eaff;
@@ -58,6 +64,7 @@
   --button-text: #ffffff;
   --hover-bg: var(--item);
   --hover-text: var(--button);
+  --swatch-text: var(--item);
   --accent: #fc3b7f;
   --accent-text: #000000;
   --border: #fc3b7f;
@@ -65,7 +72,8 @@
 }
 
 /* Joker: #0131cd, #b9fc01 e #4b2e83 */
-:root[data-theme="joker"] {
+:root[data-theme="joker"],
+#theme [data-theme="joker"] {
   --bg: #4b2e83;
   --surface: #2e1a57;
   --tier-bg: #1f113d;
@@ -74,6 +82,7 @@
   --button-text: #000000;
   --hover-bg: var(--item);
   --hover-text: var(--button);
+  --swatch-text: var(--item);
   --accent: #0131cd;
   --accent-text: #ffffff;
   --border: #b9fc01;
@@ -117,6 +126,7 @@ h2 { font-size: 1.2rem; }
   text-align: center;
 }
 #home h2 { margin: 24px 0 0; }
+#home #language { position: fixed; top: 12px; right: 12px; }
 #ready { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 #ready button { padding: 10px 18px; font-size: 1.2rem; }
 #create { padding: 24px 40px; font-size: 1.6rem; font-weight: bold; text-transform: uppercase; }
@@ -165,7 +175,9 @@ button:focus-visible, summary:focus-visible, .item:focus-visible { outline: 3px 
 }
 
 /* Botões em destaque: nova tier list (começo) e cores (fim) */
-#theme { margin-left: auto; }
+#language { margin-left: auto; }
+#language summary, #language button { display: flex; align-items: center; gap: 6px; }
+#language div { left: auto; right: 0; }
 #theme summary, #add-theme summary {
   display: flex;
   align-items: center;
@@ -177,6 +189,12 @@ button:focus-visible, summary:focus-visible, .item:focus-visible { outline: 3px 
 }
 #theme summary:hover, #add-theme summary:hover { background: var(--hover-bg); color: var(--hover-text); }
 #theme div { left: auto; right: 0; }
+
+/* Cada opção usa as cores do seu próprio tema e inverte com o mouse */
+#theme [data-theme] { background: var(--button); color: var(--swatch-text); }
+@media (hover: hover) {
+  #theme [data-theme]:hover { background: var(--swatch-text); color: var(--button); }
+}
 
 /* ===== Tiers ===== */
 .tier {
