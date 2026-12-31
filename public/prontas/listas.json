@@ -33,6 +33,8 @@
       { "nome": "Quaxly", "imagem": "quaxly.webp" }
     ]
   },
+
+
   {
     "titulo": "Frutas",
     "titulo_en": "Fruits",
@@ -63,5 +65,85 @@
       { "nome": "Tangerina", "nome_en": "Tangerine", "imagem": "tangerina.jpeg" },
       { "nome": "Uva", "nome_en": "Grape", "imagem": "uva.jpeg" }
     ]
+  },
+
+
+    {
+    "titulo": "Seleções",
+    "titulo_en": "National Teams",
+    "pasta": "selecoes",
+    "itens": [
+      { "nome": "Alemanha", "nome_en": "Germany", "imagem": "alemanha.jpeg" },
+      { "nome": "Argentina", "nome_en": "Argentina", "imagem": "argentina.jpeg" },
+      { "nome": "Bélgica", "nome_en": "Belgium", "imagem": "belgica.jpeg" },
+      { "nome": "Brasil", "nome_en": "Brazil", "imagem": "brasil.jpeg" },
+      { "nome": "Camarões", "nome_en": "Cameroon", "imagem": "camaroes.jpeg" },
+      { "nome": "Colômbia", "nome_en": "Colombia", "imagem": "colombia.jpeg" },
+      { "nome": "Coreia do Sul", "nome_en": "South Korea", "imagem": "coreia.jpeg" },
+      { "nome": "Dinamarca", "nome_en": "Denmark", "imagem": "dinamarca.jpeg" },
+      { "nome": "Espanha", "nome_en": "Spain", "imagem": "espanha.jpeg" },
+      { "nome": "Estados Unidos", "nome_en": "United States", "imagem": "usa.jpeg" },
+      { "nome": "França", "nome_en": "France", "imagem": "franca.jpeg" },
+      { "nome": "Gana", "nome_en": "Ghana", "imagem": "gana.jpeg" },
+      { "nome": "Holanda", "nome_en": "Netherlands", "imagem": "holanda.jpeg" },
+      { "nome": "Inglaterra", "nome_en": "England", "imagem": "inglaterra.jpeg" },
+      { "nome": "Itália", "nome_en": "Italy", "imagem": "italia.jpeg" },
+      { "nome": "Japão", "nome_en": "Japan", "imagem": "japao.jpeg" },
+      { "nome": "Marrocos", "nome_en": "Morocco", "imagem": "marrocos.jpeg" },
+      { "nome": "México", "nome_en": "Mexico", "imagem": "mexico.jpeg" },
+      { "nome": "Nigéria", "nome_en": "Nigeria", "imagem": "nigeria.jpeg" },
+      { "nome": "Portugal", "nome_en": "Portugal", "imagem": "portugal.jpeg" },
+      { "nome": "Senegal", "nome_en": "Senegal", "imagem": "senegal.jpeg" },
+      { "nome": "Suíça", "nome_en": "Switzerland", "imagem": "suica.jpeg" },
+      { "nome": "Turquia", "nome_en": "Turkey", "imagem": "turquia.jpeg" },
+      { "nome": "Uruguai", "nome_en": "Uruguay", "imagem": "uruguai.jpeg" }
+    ]
+  },
+
+
+    {
+    "titulo": "Anime",
+    "titulo_en": "Anime",
+    "pasta": "animes",
+    "itens": [
+      { "nome": "Attack on Titan", "nome_en": "Attack on Titan", "imagem": "aot.jpeg" },
+      { "nome": "Black Clover", "nome_en": "Black Clover", "imagem": "black-clover.jpeg" },
+      { "nome": "Boruto", "nome_en": "Boruto", "imagem": "boruto.jpeg" },
+      { "nome": "Bleach", "nome_en": "Bleach", "imagem": "bleach.jpeg" },
+      { "nome": "Blue Lock", "nome_en": "Blue Lock", "imagem": "blue-lock.jpeg" },
+      { "nome": "Cardcaptor Sakura", "nome_en": "Cardcaptor Sakura", "imagem": "sakura.jpeg" },
+      { "nome": "Cowboy Bebop", "nome_en": "Cowboy Bebop", "imagem": "cowboy-bebop.jpeg" },
+      { "nome": "Chainsaw Man", "nome_en": "Chainsaw Man", "imagem": "chainsaw-man.jpeg" },
+      { "nome": "Dandadan", "nome_en": "Dandadan", "imagem": "dandadan.jpeg" },
+      { "nome": "Demon Slayer", "nome_en": "Demon Slayer", "imagem": "demon-slayer.jpeg" },
+      { "nome": "Death Note", "nome_en": "Death Note", "imagem": "death-note.jpeg" },
+      { "nome": "Digimon", "nome_en": "Digimon", "imagem": "digimon.jpeg" },
+      { "nome": "Dragon Ball", "nome_en": "Dragon Ball", "imagem": "dragon-ball.jpeg" },
+      { "nome": "Dragon Ball Z", "nome_en": "Dragon Ball Z", "imagem": "dbz.jpeg" },
+      { "nome": "Frieren", "nome_en": "Frieren", "imagem": "frieren.jpeg" },
+      { "nome": "Evangelion", "nome_en": "Evangelion", "imagem": "evangelion.jpeg" },
+      { "nome": "Fullmetal Alchemist", "nome_en": "Fullmetal Alchemist", "imagem": "fullmetal.jpeg" },
+      { "nome": "Inuyasha", "nome_en": "Inuyasha", "imagem": "inuyasha.jpeg" },
+      { "nome": "JoJo's", "nome_en": "JoJo's", "imagem": "jojo.jpeg" },
+      { "nome": "Jujutsu Kaisen", "nome_en": "Jujutsu Kaisen", "imagem": "jujutsu.jpeg" },
+      { "nome": "My Hero Academia", "nome_en": "My Hero Academia", "imagem": "mha.jpeg" },
+      { "nome": "Mushoku Tensei", "nome_en": "Mushoku Tensei", "imagem": "mushoku.jpeg" },
+      { "nome": "Naruto", "nome_en": "Naruto", "imagem": "naruto.jpeg" },
+      { "nome": "One Piece", "nome_en": "One Piece", "imagem": "one-piece.jpeg" },
+      { "nome": "One-Punch Man", "nome_en": "One-Punch Man", "imagem": 
+      "onepunchman.jpeg" },
+      { "nome": "Pokémon", "nome_en": "Pokémon", "imagem": "pokemon.jpeg" },
+       { "nome": "Re:Zero", "nome_en": "Re:Zero", "imagem": "re-zero.jpeg" },
+      { "nome": "Sakamoto Days", "nome_en": "Sakamoto Days", "imagem": "sakamoto-days.jpeg" },
+      { "nome": "Solo Leveling", "nome_en": "Solo Leveling", "imagem": "solo-leveling.jpeg" },
+      { "nome": "Spy x Family", "nome_en": "Spy x Family", "imagem": "spy-x-family.jpeg" },
+      { "nome": "Tokyo Revengers", "nome_en": "Tokyo Revengers", "imagem": "tokyo-revengers.jpeg" },
+      { "nome": "Vinland Saga", "nome_en": "Vinland Saga", "imagem": "vinland-saga.jpeg" },
+      { "nome": "Sailor Moon", "nome_en": "Sailor Moon", "imagem": "sailor-moon.jpeg" },
+      { "nome": "Cavaleiros do Zodíaco", "nome_en": "Saint Seiya", "imagem": "cdz.jpeg" },
+      { "nome": "Yu Yu Hakusho", "nome_en": "Yu Yu Hakusho", "imagem": "yuyu.jpeg" }
+    ]
   }
+
+
 ]
